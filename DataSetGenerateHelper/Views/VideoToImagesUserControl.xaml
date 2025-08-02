@@ -1,0 +1,93 @@
+﻿<UserControl x:Class="DataSetGenerateHelper.Views.VideoToImagesUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:DataSetGenerateHelper.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="675" d:DesignWidth="1200"
+             MinHeight="563" MinWidth="1000"
+             >
+    <Border BorderBrush="LightGray" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="10" />
+            </Grid.RowDefinitions>
+            <!--列の定義-->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+            </Grid.ColumnDefinitions>
+            <Label Content="動画を画像群に変換する：" FontSize="15" Grid.Row="1" Grid.Column="1" Height="auto" Width="auto" HorizontalAlignment="Left" VerticalAlignment="Top"></Label>
+
+            <Grid Background="Black" Grid.Row="2" Grid.RowSpan="4" Grid.Column="2" Grid.ColumnSpan="4">
+                <Viewbox>
+                    <Grid Background="Black">
+                        <Border BorderBrush="Red" BorderThickness="3" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                            <Image x:Name="DisplayImage" 
+                       Stretch="Uniform"
+                       Source="{Binding DisplayImage.Value, UpdateSourceTrigger=PropertyChanged,Mode=OneWay}"
+                       ></Image>
+                        </Border>
+                    </Grid>
+                </Viewbox>
+            </Grid>
+            <Slider x:Name="ImageSwitchSlider" 
+                    Minimum="0" 
+                    Maximum="{Binding EndFrameID.Value,Mode=OneWay}" 
+                    Grid.Row="6"
+                    Grid.RowSpan="1"
+                    Grid.Column="2"
+                    Grid.ColumnSpan="4"
+                    VerticalAlignment="Center"
+                    Value="{Binding CurrentSliderValue.Value,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}"
+                    
+                    ></Slider>
+            <TextBlock x:Name="IDTitle" Text="フレームID:" Grid.Row="6" Grid.Column="3" Grid.ColumnSpan="2" FontSize="20" Height="30" Width="90" HorizontalAlignment="Center" VerticalAlignment="Top" TextWrapping="WrapWithOverflow" Margin="-163,10,0,0"></TextBlock>
+            <TextBox x:Name="SliderID" Grid.Row="6" Grid.RowSpan="1" Grid.Column="3" Grid.ColumnSpan="2" Height="30" Width="70" Text="{Binding CurrentSliderValue.Value,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}" FontSize="20" TextWrapping="WrapWithOverflow" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,10,0,0"></TextBox>
+            <Button x:Name="RightButton" FontSize="15" Content="▶" Height="30" Width="60" Grid.Row="6" Grid.Column="2" Grid.ColumnSpan="4" IsEnabled = "True" Command="{Binding RightRowCommand}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="520,10,0,0"></Button>
+            <Button x:Name="LeftButton" FontSize="15" Content="◀" Height="30" Width="60" Grid.Row="6" Grid.Column="3" Grid.ColumnSpan="2" IsEnabled = "True" Command="{Binding LeftRowCommand}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="-520,10,0,0"></Button>
+
+            <Button x:Name="InputFileButton" FontSize="15" Content="入力元ファイル選択" Height="30" Width="150" Grid.Row="1" Grid.Column="2" IsEnabled = "{Binding CanSetVideoPath.Value}" Command="{Binding ReadVideoCommand}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,10,0,0"></Button>
+            <Border BorderBrush="LightGray" BorderThickness="1"  Grid.Row="1" Grid.RowSpan="2" Grid.Column="2" Grid.ColumnSpan="5" Height="30" Width="600" Margin="160,10,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <TextBlock x:Name="InputFilePath" Text="{Binding VideoPath.Value}" TextWrapping="WrapWithOverflow"></TextBlock>
+            </Border>
+
+            <Button x:Name="OutputFolderButton" FontSize="15" Content="出力先フォルダ選択" Height="30" Width="150" Grid.Row="1" Grid.Column="2" IsEnabled = "{Binding CanSetFolderPath.Value}" Command="{Binding OutputFolderCommand}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,50,0,0"></Button>
+            <Border BorderBrush="LightGray" BorderThickness="1"  Grid.Row="1" Grid.RowSpan="2" Grid.Column="2" Grid.ColumnSpan="5" Height="30" Width="600" Margin="160,50,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <TextBlock x:Name="OutputFolderPath" Text="{Binding FolderPath.Value}" TextWrapping="WrapWithOverflow"></TextBlock>
+            </Border>
+
+            <Label Content="切り出しフレーム間隔：" FontSize="15" Grid.Row="2" Grid.Column="1" Height="auto" Width="auto" HorizontalAlignment="Left" VerticalAlignment="Top"></Label>
+            <TextBox x:Name="frameInterval" Grid.Row="2" Grid.RowSpan="1" Grid.Column="1" Grid.ColumnSpan="2" Height="30" Width="60" Text="{Binding FrameInterval.Value,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}" FontSize="20" TextWrapping="WrapWithOverflow" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,30,0,0"></TextBox>
+            <Label Content="Hz" FontSize="15" Grid.Row="2" Grid.Column="1" Height="30" Width="auto" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="70,30,0,0"></Label>
+
+            <CheckBox Content="GPU使用" FontSize="15" IsChecked="{Binding IsUseGPU.Value}" Background="White" Foreground="White" BorderBrush="LightGray" Grid.Row="3" Grid.Column="1" Height="auto" Width="auto" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,0,0,0"></CheckBox>
+            <TextBlock x:Name="gpuText" Text="{Binding GPUText.Value,UpdateSourceTrigger=PropertyChanged,Mode=OneWay}" Grid.Row="3" Grid.RowSpan="1" Grid.Column="1" Grid.ColumnSpan="2" Height="auto" Width="auto" FontSize="15" TextWrapping="WrapWithOverflow" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="90,0,0,0"></TextBlock>
+
+            <Button x:Name="VideoToImageButton" FontSize="15" Content="画像への切り出し実行" Height="30" Width="150" Grid.Row="5" Grid.Column="1" IsEnabled = "{Binding CanExecute.Value}" Command="{Binding ExecuteVideoToImageCommand}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,40,0,0"></Button>
+
+            <TextBlock Text="FPS：" FontSize="15" Grid.Row="3" Grid.Column="6" Height="auto" Width="auto" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,0,0,0"></TextBlock>
+            <TextBlock Text="{Binding FPS.Value,UpdateSourceTrigger=PropertyChanged,Mode=OneWay}" FontSize="15" Grid.Row="3" Grid.Column="6" Height="auto" Width="auto" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="140,0,0,0"></TextBlock>
+
+            <TextBlock Text="総フレーム数：" FontSize="15" Grid.Row="3" Grid.Column="6" Height="auto" Width="auto" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,30,0,0"></TextBlock>
+            <TextBlock Text="{Binding FrameCount.Value,UpdateSourceTrigger=PropertyChanged,Mode=OneWay}" FontSize="15" Grid.Row="3" Grid.Column="6" Height="auto" Width="auto" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="140,30,0,0"></TextBlock>
+
+             
+
+        </Grid>
+    </Border>
+</UserControl>
